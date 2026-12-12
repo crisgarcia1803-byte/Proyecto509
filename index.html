@@ -165,19 +165,26 @@
       object-fit: cover;
     }
 
-    /* Botón inicial de música */
+    /* Contenedor de botones de elección de canción */
+    .choice-buttons {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+    }
+
     .btn-start {
-      margin-top: 14px;
       background: #ffffff;
       color: #2d3748;
       border: 2px solid #e2e8f0;
-      padding: 14px 28px;
+      padding: 14px 24px;
       border-radius: 999px;
       font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
-      transition: transform 0.2s ease;
+      transition: transform 0.2s ease, background-color 0.2s ease;
     }
 
     .btn-start:active {
@@ -243,10 +250,8 @@
 </head>
 <body>
 
-  <!-- Canción de fondo -->
-  <audio id="bgMusic" loop>
-    <source src="monet.mp3" type="audio/mpeg" />
-  </audio>
+  <!-- Canción de fondo (se asigna dinámicamente según el botón elegido) -->
+  <audio id="bgMusic" loop></audio>
 
   <div class="phone-frame">
     <!-- Capa de flores giratorias de fondo -->
@@ -262,14 +267,18 @@
       <div class="slide active">
         <div class="card">
           <h1>Hola cielo ✨</h1>
-          <p>Hice este pequeño espacio pensando en ti. Sube el volumen y toca abajo para empezar.</p>
-          <button class="btn-start" id="startBtn">Empezar con música 🎵</button>
+          <p>Hice este pequeño espacio pensando en ti. Sube el volumen y elige antes de empezar: ¿qué prefieres?</p>
+          <div class="choice-buttons">
+            <button class="btn-start" data-song="monet.mp3">Monet 🎨</button>
+            <button class="btn-start" data-song="safe-place.mp3">Safe Place 🤍</button>
+          </div>
         </div>
       </div>
 
       <!-- Slide 2 (Fondo Rosita #FADADD) -->
       <div class="slide">
         <div class="photo-box">
+          <!-- Reemplaza src con el nombre exacto de tu primera foto -->
           <img src="https://via.placeholder.com/400x500/ffffff/3b4856?text=Foto+1" alt="Recuerdo 1" />
         </div>
         <div class="card">
@@ -288,6 +297,7 @@
       <!-- Slide 4 (Fondo Rosita #FADADD) -->
       <div class="slide">
         <div class="photo-box">
+          <!-- Reemplaza src con el nombre exacto de tu segunda foto -->
           <img src="https://via.placeholder.com/400x500/ffffff/3b4856?text=Foto+2" alt="Recuerdo 2" />
         </div>
         <div class="card">
@@ -312,7 +322,7 @@
     const slides = document.querySelectorAll('.slide');
     const dotsContainer = document.getElementById('dotsContainer');
     const nextBtn = document.getElementById('nextBtn');
-    const startBtn = document.getElementById('startBtn');
+    const choiceButtons = document.querySelectorAll('.btn-start');
     const bgMusic = document.getElementById('bgMusic');
     const flowersLayer = document.getElementById('flowersLayer');
     const curtainLayer = document.getElementById('curtainLayer');
@@ -378,7 +388,6 @@
       const div = document.createElement('div');
       div.className = 'flower';
       div.innerHTML = flowerSVG;
-      // Velocidad y dirección ligeramente variadas para que se vea natural
       div.style.animationDuration = (8 + i * 1.5) + 's';
       if (i % 2 === 1) div.style.animationDirection = 'reverse';
       flowersLayer.appendChild(div);
@@ -398,16 +407,15 @@
     // Función para lanzar la cortina / persiana de flores que cubre la pantalla
     function triggerFlowerCurtain(onMidpoint) {
       curtainLayer.innerHTML = '';
-      const totalFlowers = 42; // Cantidad densa para tapar la pantalla como persiana
+      const totalFlowers = 42;
 
       for (let i = 0; i < totalFlowers; i++) {
         const f = document.createElement('div');
         f.className = 'curtain-flower';
         f.innerHTML = flowerSVG;
 
-        // Distribuir en columnas más un pequeño desplazamiento aleatorio para cubrir todo
         const colPercent = (i % 7) * 15 - 4 + (Math.random() * 6 - 3);
-        const size = 62 + Math.random() * 28; // Flores grandes (62px a 90px) para tapar bien
+        const size = 62 + Math.random() * 28;
         const delay = Math.floor(i / 7) * 0.045 + Math.random() * 0.04;
         const duration = 0.95 + Math.random() * 0.2;
 
@@ -420,12 +428,10 @@
         curtainLayer.appendChild(f);
       }
 
-      // Justo cuando la pantalla está llena de flores (~480ms), cambiamos diapositiva y color
       setTimeout(() => {
         if (onMidpoint) onMidpoint();
       }, 480);
 
-      // Limpiar flores de la cortina cuando terminan de caer
       setTimeout(() => {
         curtainLayer.innerHTML = '';
         isTransitioning = false;
@@ -446,7 +452,6 @@
       isTransitioning = true;
 
       triggerFlowerCurtain(() => {
-        // Ocultar slide anterior
         slides[currentSlide].classList.remove('active');
         dots[currentSlide].classList.remove('active');
 
@@ -455,7 +460,6 @@
         // Cambiar color de fondo alternado (#B0E0E6 <-> #FADADD)
         document.body.style.backgroundColor = bgColors[currentSlide % 2];
 
-        // Mostrar nuevo slide y reubicar flores giratorias
         slides[currentSlide].classList.add('active');
         dots[currentSlide].classList.add('active');
         moveBackgroundFlowers(currentSlide);
@@ -469,11 +473,17 @@
       });
     }
 
-    // Iniciar música y pasar a la segunda diapositiva con la cortina de flores
-    startBtn.addEventListener('click', () => {
-      bgMusic.play().catch(() => {});
-      nextBtn.classList.remove('hidden');
-      goToSlideWithCurtain(1);
+    // Elegir canción según el botón presionado
+    choiceButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selectedSong = btn.getAttribute('data-song');
+        bgMusic.src = selectedSong;
+        bgMusic.volume = 0.6;
+        bgMusic.play().catch(() => {});
+
+        nextBtn.classList.remove('hidden');
+        goToSlideWithCurtain(1);
+      });
     });
 
     // Avanzar con la flecha de abajo
