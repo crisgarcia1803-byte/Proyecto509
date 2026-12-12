@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Para ti ✨</title>
+  <title>Página 509</title>
   <style>
     * {
       box-sizing: border-box;
@@ -55,7 +55,6 @@
       filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.08));
     }
 
-    /* Giro constante para las flores de la pantalla */
     @keyframes spinContinuous {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
@@ -144,6 +143,146 @@
       color: #3b4856;
     }
 
+    /* Botones principales */
+    .btn-primary {
+      margin-top: 16px;
+      background: #ffffff;
+      color: #2d3748;
+      border: 2px solid #e2e8f0;
+      padding: 14px 30px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+      transition: transform 0.2s ease, opacity 0.3s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.95);
+    }
+
+    .btn-primary.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+    }
+
+    /* Sección de Vinilos */
+    .vinyls-grid {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 18px;
+      width: 100%;
+    }
+
+    .vinyl-option {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      padding: 10px;
+      border-radius: 20px;
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .vinyl-option.selected {
+      background: rgba(255, 255, 255, 0.55);
+      transform: scale(1.05);
+    }
+
+    .vinyl-disc {
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #1a202c 0%, #1a202c 28%, #2d3748 30%, #171923 32%, #2d3748 48%, #171923 50%, #2d3748 68%, #1a202c 70%);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border: 3px solid #ffffff;
+    }
+
+    /* Brillo sutil en el vinilo para que se note cuando gira */
+    .vinyl-disc::before {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        rgba(255, 255, 255, 0.16) 40deg,
+        transparent 80deg,
+        transparent 180deg,
+        rgba(255, 255, 255, 0.16) 220deg,
+        transparent 260deg
+      );
+    }
+
+    /* Etiqueta central del vinilo */
+    .vinyl-label {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: #2d3748;
+      text-transform: uppercase;
+      z-index: 2;
+      border: 2px solid #ffffff;
+      position: relative;
+    }
+
+    /* Agujero central del disco */
+    .vinyl-label::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #1a202c;
+      position: absolute;
+    }
+
+    .label-monet {
+      background: #B0E0E6;
+    }
+
+    .label-safe {
+      background: #FADADD;
+    }
+
+    /* Animación cuando el vinilo está girando */
+    .vinyl-disc.spinning {
+      animation: spinContinuous 3s linear infinite;
+    }
+
+    .vinyl-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #2d3748;
+    }
+
+    /* Clon del vinilo que crece para hacer la transición */
+    .vinyl-transition-clone {
+      position: fixed;
+      z-index: 50;
+      border-radius: 50%;
+      background: radial-gradient(circle, #1a202c 0%, #1a202c 28%, #2d3748 30%, #171923 32%, #2d3748 48%, #171923 50%, #2d3748 68%, #1a202c 70%);
+      border: 4px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.45s ease;
+    }
+
     /* Marco para fotos */
     .photo-box {
       width: 100%;
@@ -163,32 +302,6 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-    }
-
-    /* Contenedor de botones de elección de canción */
-    .choice-buttons {
-      margin-top: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      width: 100%;
-    }
-
-    .btn-start {
-      background: #ffffff;
-      color: #2d3748;
-      border: 2px solid #e2e8f0;
-      padding: 14px 24px;
-      border-radius: 999px;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
-      transition: transform 0.2s ease, background-color 0.2s ease;
-    }
-
-    .btn-start:active {
-      transform: scale(0.95);
     }
 
     /* Barra inferior con indicadores y flecha */
@@ -250,7 +363,7 @@
 </head>
 <body>
 
-  <!-- Canción de fondo (se asigna dinámicamente según el botón elegido) -->
+  <!-- Canción de fondo -->
   <audio id="bgMusic" loop></audio>
 
   <div class="phone-frame">
@@ -263,19 +376,44 @@
     <!-- Diapositivas -->
     <div class="slides-container" id="slidesContainer">
 
-      <!-- Slide 1 (Fondo Azul #B0E0E6) -->
+      <!-- Slide 1: Portada (Fondo Azul #B0E0E6) -->
       <div class="slide active">
         <div class="card">
-          <h1>Hola cielo ✨</h1>
-          <p>Hice este pequeño espacio pensando en ti. Sube el volumen y elige antes de empezar: ¿qué prefieres?</p>
-          <div class="choice-buttons">
-            <button class="btn-start" data-song="monet.mp3">Monet 🎨</button>
-            <button class="btn-start" data-song="safeplace.mp3">Safe Place 🤍</button>
-          </div>
+          <h1>Hola mi papita...</h1>
+          <p>Hice esta paginita llamada 509 para ti mi vida, me gustaría que la vieras completa. Sube el volumen y elige antes de empezar: ¿qué prefieres?</p>
+          <button class="btn-primary" id="toVinylsBtn">Elegir ➔</button>
         </div>
       </div>
 
-      <!-- Slide 2 (Fondo Rosita #FADADD) -->
+      <!-- Slide 2: Selección de Vinilos (Fondo Rosita #FADADD) -->
+      <div class="slide">
+        <div class="card">
+          <h1>Toca un vinilo 🎵</h1>
+          <p>Escucha un poquito de cada una y quédate con tu favorita.</p>
+          
+          <div class="vinyls-grid">
+            <!-- Vinilo 1: Monet -->
+            <div class="vinyl-option" data-song="monet.mp3" data-label="label-monet">
+              <div class="vinyl-disc">
+                <div class="vinyl-label label-monet"></div>
+              </div>
+              <span class="vinyl-title">Monet</span>
+            </div>
+
+            <!-- Vinilo 2: Safe Place -->
+            <div class="vinyl-option" data-song="safeplace.mp3" data-label="label-safe">
+              <div class="vinyl-disc">
+                <div class="vinyl-label label-safe"></div>
+              </div>
+              <span class="vinyl-title">Safe Place</span>
+            </div>
+          </div>
+
+          <button class="btn-primary hidden" id="confirmVinylBtn">Escoger ✨</button>
+        </div>
+      </div>
+
+      <!-- Slide 3: Foto 1 (Fondo Azul #B0E0E6) -->
       <div class="slide">
         <div class="photo-box">
           <!-- Reemplaza src con el nombre exacto de tu primera foto -->
@@ -286,7 +424,7 @@
         </div>
       </div>
 
-      <!-- Slide 3 (Fondo Azul #B0E0E6) -->
+      <!-- Slide 4: Disculpa breve (Fondo Rosita #FADADD) -->
       <div class="slide">
         <div class="card">
           <h1>De corazón 🤍</h1>
@@ -294,7 +432,7 @@
         </div>
       </div>
 
-      <!-- Slide 4 (Fondo Rosita #FADADD) -->
+      <!-- Slide 5: Foto 2 (Fondo Azul #B0E0E6) -->
       <div class="slide">
         <div class="photo-box">
           <!-- Reemplaza src con el nombre exacto de tu segunda foto -->
@@ -322,13 +460,16 @@
     const slides = document.querySelectorAll('.slide');
     const dotsContainer = document.getElementById('dotsContainer');
     const nextBtn = document.getElementById('nextBtn');
-    const choiceButtons = document.querySelectorAll('.btn-start');
+    const toVinylsBtn = document.getElementById('toVinylsBtn');
+    const vinylOptions = document.querySelectorAll('.vinyl-option');
+    const confirmVinylBtn = document.getElementById('confirmVinylBtn');
     const bgMusic = document.getElementById('bgMusic');
     const flowersLayer = document.getElementById('flowersLayer');
     const curtainLayer = document.getElementById('curtainLayer');
 
     let currentSlide = 0;
     let isTransitioning = false;
+    let selectedVinylOption = null;
 
     // Colores alternados: pares azul (#B0E0E6), impares rosita (#FADADD)
     const bgColors = ['#B0E0E6', '#FADADD'];
@@ -379,6 +520,13 @@
         { top: '54%', left: '6%', size: 40 },
         { top: '68%', left: '8%', size: 50 },
         { top: '82%', left: '75%', size: 54 }
+      ],
+      [
+        { top: '7%', left: '14%', size: 50 },
+        { top: '14%', left: '76%', size: 44 },
+        { top: '50%', left: '85%', size: 38 },
+        { top: '74%', left: '10%', size: 52 },
+        { top: '82%', left: '72%', size: 48 }
       ]
     ];
 
@@ -404,7 +552,7 @@
       });
     }
 
-    // Función para lanzar la cortina / persiana de flores que cubre la pantalla
+    // Cortina de flores normal entre diapositivas
     function triggerFlowerCurtain(onMidpoint) {
       curtainLayer.innerHTML = '';
       const totalFlowers = 42;
@@ -447,49 +595,122 @@
 
     const dots = document.querySelectorAll('.dot');
 
+    function switchSlideDirectly(nextIndex) {
+      slides[currentSlide].classList.remove('active');
+      dots[currentSlide].classList.remove('active');
+
+      currentSlide = nextIndex;
+
+      document.body.style.backgroundColor = bgColors[currentSlide % 2];
+      slides[currentSlide].classList.add('active');
+      dots[currentSlide].classList.add('active');
+      moveBackgroundFlowers(currentSlide);
+
+      // En las primeras 2 pantallas (portada y vinilos) se oculta la flecha de abajo
+      if (currentSlide <= 1) {
+        nextBtn.classList.add('hidden');
+      } else {
+        nextBtn.classList.remove('hidden');
+      }
+
+      if (currentSlide === slides.length - 1) {
+        nextBtn.style.transform = 'rotate(180deg)';
+      } else {
+        nextBtn.style.transform = 'rotate(0deg)';
+      }
+    }
+
     function goToSlideWithCurtain(nextIndex) {
       if (isTransitioning) return;
       isTransitioning = true;
 
       triggerFlowerCurtain(() => {
-        slides[currentSlide].classList.remove('active');
-        dots[currentSlide].classList.remove('active');
-
-        currentSlide = nextIndex;
-
-        // Cambiar color de fondo alternado (#B0E0E6 <-> #FADADD)
-        document.body.style.backgroundColor = bgColors[currentSlide % 2];
-
-        slides[currentSlide].classList.add('active');
-        dots[currentSlide].classList.add('active');
-        moveBackgroundFlowers(currentSlide);
-
-        // Girar flecha si llegó al final
-        if (currentSlide === slides.length - 1) {
-          nextBtn.style.transform = 'rotate(180deg)';
-        } else {
-          nextBtn.style.transform = 'rotate(0deg)';
-        }
+        switchSlideDirectly(nextIndex);
       });
     }
 
-    // Elegir canción según el botón presionado
-    choiceButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const selectedSong = btn.getAttribute('data-song');
-        bgMusic.src = selectedSong;
+    // 1. Botón "Elegir ->" en la portada (pasa a la pantalla de vinilos)
+    toVinylsBtn.addEventListener('click', () => {
+      goToSlideWithCurtain(1);
+    });
+
+    // 2. Lógica al tocar cada vinilo
+    vinylOptions.forEach((option) => {
+      option.addEventListener('click', () => {
+        // Detener giro y selección de todos los vinilos
+        vinylOptions.forEach((opt) => {
+          opt.classList.remove('selected');
+          opt.querySelector('.vinyl-disc').classList.remove('spinning');
+        });
+
+        // Activar el vinilo tocado
+        option.classList.add('selected');
+        option.querySelector('.vinyl-disc').classList.add('spinning');
+        selectedVinylOption = option;
+
+        // Detener canción anterior y reproducir la nueva
+        const songFile = option.getAttribute('data-song');
+        bgMusic.pause();
+        bgMusic.currentTime = 0;
+        bgMusic.src = songFile;
         bgMusic.volume = 0.6;
         bgMusic.play().catch(() => {});
 
-        nextBtn.classList.remove('hidden');
-        goToSlideWithCurtain(1);
+        // Mostrar botón "Escoger"
+        confirmVinylBtn.classList.remove('hidden');
       });
     });
 
-    // Avanzar con la flecha de abajo
+    // 3. Botón "Escoger": hace crecer el vinilo elegido como transición y pasa al Slide 3
+    confirmVinylBtn.addEventListener('click', () => {
+      if (!selectedVinylOption || isTransitioning) return;
+      isTransitioning = true;
+
+      const disc = selectedVinylOption.querySelector('.vinyl-disc');
+      const rect = disc.getBoundingClientRect();
+      const labelClass = selectedVinylOption.getAttribute('data-label');
+
+      // Crear clon del vinilo exactamente encima del elegido
+      const clone = document.createElement('div');
+      clone.className = 'vinyl-transition-clone';
+      clone.style.width = rect.width + 'px';
+      clone.style.height = rect.height + 'px';
+      clone.style.top = rect.top + 'px';
+      clone.style.left = rect.left + 'px';
+      clone.innerHTML = `<div class="vinyl-label ${labelClass}"></div>`;
+      document.body.appendChild(clone);
+
+      // Forzar reflow para que arranque la animación de expansión
+      clone.getBoundingClientRect();
+      clone.style.transform = 'scale(14) rotate(240deg)';
+
+      // Justo cuando el vinilo cubre toda la pantalla (~550ms), cambiamos al Slide 3
+      setTimeout(() => {
+        switchSlideDirectly(2);
+        clone.style.opacity = '0';
+      }, 550);
+
+      // Eliminar el clon y desbloquear navegación
+      setTimeout(() => {
+        clone.remove();
+        isTransitioning = false;
+      }, 1050);
+    });
+
+    // 4. Flecha inferior para navegar entre el resto de diapositivas (y regresar al inicio al final)
     nextBtn.addEventListener('click', () => {
-      const next = currentSlide < slides.length - 1 ? currentSlide + 1 : 0;
-      goToSlideWithCurtain(next);
+      if (currentSlide < slides.length - 1) {
+        goToSlideWithCurtain(currentSlide + 1);
+      } else {
+        // Si llega al final y vuelve al inicio, reinicia la selección de vinilos
+        vinylOptions.forEach((opt) => {
+          opt.classList.remove('selected');
+          opt.querySelector('.vinyl-disc').classList.remove('spinning');
+        });
+        confirmVinylBtn.classList.add('hidden');
+        selectedVinylOption = null;
+        goToSlideWithCurtain(0);
+      }
     });
 
     // Configuración inicial
