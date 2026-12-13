@@ -4,15 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Página 509</title>
+  <!-- Google Fonts: Playfair Display para títulos + Quicksand para textos -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-family: 'Quicksand', system-ui, -apple-system, sans-serif;
       background-color: #B0E0E6; /* Inicia en azul */
       color: #3b4856;
       height: 100dvh;
@@ -21,7 +26,7 @@
       justify-content: center;
       align-items: center;
       position: relative;
-      transition: background-color 0.4s ease;
+      transition: background-color 0.5s ease;
     }
 
     /* Contenedor vertical tipo móvil */
@@ -34,7 +39,74 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 24px 22px;
+      padding: 18px 22px 22px;
+      touch-action: pan-y;
+    }
+
+    /* 7. Encabezado sutil tipo libro "509 • Para Mimi" */
+    .top-header {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding-top: 4px;
+      opacity: 0.85;
+    }
+
+    .header-line {
+      height: 1px;
+      width: 36px;
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .header-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #2d3748;
+      background: rgba(255, 255, 255, 0.55);
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    /* 3. Capa de destellos flotantes suaves */
+    .sparkles-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .sparkle {
+      position: absolute;
+      bottom: -20px;
+      color: #ffffff;
+      opacity: 0;
+      animation: floatSparkle var(--sp-dur, 7s) linear infinite;
+      animation-delay: var(--sp-delay, 0s);
+      text-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+    }
+
+    @keyframes floatSparkle {
+      0% {
+        transform: translateY(0) scale(0.6) rotate(0deg);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.75;
+      }
+      80% {
+        opacity: 0.6;
+      }
+      100% {
+        transform: translateY(-105dvh) scale(1.1) rotate(180deg);
+        opacity: 0;
+      }
     }
 
     /* Capa de flores giratorias de fondo */
@@ -51,7 +123,7 @@
       height: 52px;
       transition: top 0.8s ease, left 0.8s ease, width 0.8s ease, height 0.8s ease;
       animation: spinContinuous 10s linear infinite;
-      opacity: 0.95;
+      opacity: 0.92;
       filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.08));
     }
 
@@ -87,6 +159,37 @@
       }
     }
 
+    /* 5. Capa de lluvia de corazones en la última diapositiva */
+    .hearts-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 18;
+      overflow: hidden;
+    }
+
+    .falling-heart {
+      position: absolute;
+      top: -40px;
+      animation: heartFall var(--h-dur, 3.2s) ease-in forwards;
+      animation-delay: var(--h-delay, 0s);
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.12));
+    }
+
+    @keyframes heartFall {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.8);
+        opacity: 1;
+      }
+      50% {
+        transform: translateY(50dvh) translateX(var(--h-sway, 18px)) rotate(180deg) scale(1);
+      }
+      100% {
+        transform: translateY(108dvh) translateX(calc(var(--h-sway, 18px) * -1)) rotate(360deg) scale(0.9);
+        opacity: 0;
+      }
+    }
+
     /* Diapositivas */
     .slides-container {
       position: relative;
@@ -102,9 +205,8 @@
       width: 100%;
       text-align: center;
       opacity: 0;
-      transform: scale(0.96);
       pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.25s ease;
+      transition: opacity 0.25s ease;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -113,72 +215,40 @@
 
     .slide.active {
       opacity: 1;
-      transform: scale(1);
       pointer-events: auto;
     }
 
-    /* Tarjeta blanca translúcida */
-    .card {
-      background: rgba(255, 255, 255, 0.74);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 2px solid #ffffff;
-      border-radius: 22px;
-      padding: 20px 18px;
+    /* 2. Fotos estilo Polaroid con inclinación sutil alternada */
+    .polaroid-frame {
       width: 100%;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
-    }
-
-    h1 {
-      font-size: 1.55rem;
-      font-weight: 700;
-      color: #2d3748;
-      margin-bottom: 8px;
-    }
-
-    p {
-      font-size: 1rem;
-      line-height: 1.5;
-      font-weight: 500;
-      color: #3b4856;
-    }
-
-    .pd-text {
-      margin-top: 12px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: #4a5568;
-    }
-
-    /* Botón principal de portada */
-    .btn-primary {
-      margin-top: 16px;
+      max-width: 235px;
       background: #ffffff;
-      color: #2d3748;
-      border: 2px solid #e2e8f0;
-      padding: 13px 30px;
-      border-radius: 999px;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
-      transition: transform 0.2s ease;
+      padding: 10px 10px 26px 10px;
+      border-radius: 12px;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.14);
+      opacity: 0;
+      transform: translateY(16px) scale(0.94) rotate(0deg);
+      transition: opacity 0.55s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .btn-primary:active {
-      transform: scale(0.95);
+    /* Inclinación izquierda para diapositivas pares */
+    .slide:nth-child(even).active .polaroid-frame {
+      opacity: 1;
+      transform: translateY(0) scale(1) rotate(-2.2deg);
     }
 
-    /* Marco para fotos */
+    /* Inclinación derecha para diapositivas impares */
+    .slide:nth-child(odd).active .polaroid-frame {
+      opacity: 1;
+      transform: translateY(0) scale(1) rotate(2.2deg);
+    }
+
     .photo-box {
       width: 100%;
-      max-width: 245px;
       aspect-ratio: 4 / 5;
-      border-radius: 20px;
-      border: 4px solid #ffffff;
+      border-radius: 6px;
       overflow: hidden;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-      background: #ffffff;
+      background: #f7fafc;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -191,6 +261,74 @@
       object-position: top;
     }
 
+    /* 4. Tarjeta blanca translúcida con entrada en cascada */
+    .card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 2px solid #ffffff;
+      border-radius: 22px;
+      padding: 18px 18px;
+      width: 100%;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.5s ease 0.18s, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+    }
+
+    .slide.active .card {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 1. Tipografía editorial romántica */
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #2d3748;
+      margin-bottom: 8px;
+      letter-spacing: 0.2px;
+    }
+
+    p {
+      font-size: 0.98rem;
+      line-height: 1.55;
+      font-weight: 600;
+      color: #3b4856;
+    }
+
+    .pd-text {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #4a5568;
+      background: rgba(255, 255, 255, 0.65);
+      padding: 6px 12px;
+      border-radius: 12px;
+      display: inline-block;
+    }
+
+    /* Botón principal de portada */
+    .btn-primary {
+      margin-top: 16px;
+      background: #ffffff;
+      color: #2d3748;
+      border: 2px solid #e2e8f0;
+      padding: 13px 30px;
+      border-radius: 999px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+      transition: transform 0.2s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.95);
+    }
+
     /* Barra inferior con indicadores y flecha */
     .bottom-nav {
       position: relative;
@@ -198,8 +336,8 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
-      padding-bottom: 6px;
+      gap: 10px;
+      padding-bottom: 4px;
     }
 
     .dots {
@@ -225,8 +363,8 @@
     }
 
     .next-btn {
-      width: 52px;
-      height: 52px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
       background: #ffffff;
       color: #2d3748;
@@ -252,7 +390,7 @@
     /* Mini vinilo en esquina inferior derecha */
     .mini-vinyl-wrapper {
       position: absolute;
-      bottom: 22px;
+      bottom: 20px;
       right: 18px;
       z-index: 15;
       width: 56px;
@@ -297,7 +435,7 @@
       justify-content: center;
       color: #ffffff;
       font-size: 7.5px;
-      font-weight: 800;
+      font-weight: 700;
       letter-spacing: 0.2px;
     }
 
@@ -360,12 +498,25 @@
   <!-- Canción predeterminada en bucle -->
   <audio id="bgMusic" src="monet.mp3" loop></audio>
 
-  <div class="phone-frame">
+  <div class="phone-frame" id="phoneFrame">
+    <!-- 7. Encabezado superior sutil -->
+    <div class="top-header">
+      <span class="header-line"></span>
+      <span class="header-badge">Página 509 • Mimi</span>
+      <span class="header-line"></span>
+    </div>
+
+    <!-- 3. Capa de destellos flotantes suaves -->
+    <div class="sparkles-layer" id="sparklesLayer"></div>
+
     <!-- Capa de flores giratorias de fondo -->
     <div class="flowers-layer" id="flowersLayer"></div>
 
     <!-- Capa donde cae la cortina de flores al cambiar -->
     <div class="curtain-layer" id="curtainLayer"></div>
+
+    <!-- 5. Capa de lluvia de corazones en el cierre -->
+    <div class="hearts-layer" id="heartsLayer"></div>
 
     <!-- Diapositivas -->
     <div class="slides-container" id="slidesContainer">
@@ -381,8 +532,10 @@
 
       <!-- Slide 2: Foto 4 (Rosita) -->
       <div class="slide">
-        <div class="photo-box">
-          <img data-num="4" alt="Foto 4" />
+        <div class="polaroid-frame">
+          <div class="photo-box">
+            <img data-num="4" alt="Foto 4" />
+          </div>
         </div>
         <div class="card">
           <p>Te he extrañado muchísimo estos días cielo, pero quería respetar tu espacio y darte tu tiempo mientras disfrutas tu viaje 🤍</p>
@@ -391,8 +544,10 @@
 
       <!-- Slide 3: Foto 6 (Azul) -->
       <div class="slide">
-        <div class="photo-box">
-          <img data-num="6" alt="Foto 6" />
+        <div class="polaroid-frame">
+          <div class="photo-box">
+            <img data-num="6" alt="Foto 6" />
+          </div>
         </div>
         <div class="card">
           <p>Me encanta tu sonrisa y la forma en la que iluminas todos mis días.</p>
@@ -401,8 +556,10 @@
 
       <!-- Slide 4: Foto 8 (Rosita) -->
       <div class="slide">
-        <div class="photo-box">
-          <img data-num="8" alt="Foto 8" />
+        <div class="polaroid-frame">
+          <div class="photo-box">
+            <img data-num="8" alt="Foto 8" />
+          </div>
         </div>
         <div class="card">
           <p>No importa lo que pase, siempre te voy a elegir a ti una y mil veces.</p>
@@ -411,8 +568,10 @@
 
       <!-- Slide 5: Foto 9 (Azul) -->
       <div class="slide">
-        <div class="photo-box">
-          <img data-num="9" alt="Foto 9" />
+        <div class="polaroid-frame">
+          <div class="photo-box">
+            <img data-num="9" alt="Foto 9" />
+          </div>
         </div>
         <div class="card">
           <p>Gracias por ser mi compañera, mi apoyo y mi lugar favorito.</p>
@@ -421,8 +580,10 @@
 
       <!-- Slide 6: Foto 10 (Rosita) -->
       <div class="slide">
-        <div class="photo-box">
-          <img data-num="10" alt="Foto 10" />
+        <div class="polaroid-frame">
+          <div class="photo-box">
+            <img data-num="10" alt="Foto 10" />
+          </div>
         </div>
         <div class="card">
           <p>Perdóname por haberte hecho sentir mal cielo. Acepto mis errores, nunca fue mi intención lastimarte y solo quiero cuidarte porque eres la persona que más amo en mi vida.</p>
@@ -431,8 +592,10 @@
 
       <!-- Slide 7: Foto 15 (Azul) -->
       <div class="slide">
-        <div class="photo-box">
-          <img data-num="15" alt="Foto 15" />
+        <div class="polaroid-frame">
+          <div class="photo-box">
+            <img data-num="15" alt="Foto 15" />
+          </div>
         </div>
         <div class="card">
           <p>Amo cada locura, cada risa y cada plática que compartimos juntos.</p>
@@ -441,8 +604,10 @@
 
       <!-- Slide 8: Foto 16 (Rosita) -->
       <div class="slide">
-        <div class="photo-box">
-          <img data-num="16" alt="Foto 16" />
+        <div class="polaroid-frame">
+          <div class="photo-box">
+            <img data-num="16" alt="Foto 16" />
+          </div>
         </div>
         <div class="card">
           <p>Eres lo más bonito que tengo y siempre quiero estar para ti.</p>
@@ -451,8 +616,10 @@
 
       <!-- Slide 9: Foto 17 (Azul) -->
       <div class="slide">
-        <div class="photo-box">
-          <img data-num="17" alt="Foto 17" />
+        <div class="polaroid-frame">
+          <div class="photo-box">
+            <img data-num="17" alt="Foto 17" />
+          </div>
         </div>
         <div class="card">
           <p>Contigo todo se siente más bonito y tiene mucho más sentido.</p>
@@ -461,8 +628,10 @@
 
       <!-- Slide 10: Foto 18 (Rosita) -->
       <div class="slide">
-        <div class="photo-box">
-          <img data-num="18" alt="Foto 18" />
+        <div class="polaroid-frame">
+          <div class="photo-box">
+            <img data-num="18" alt="Foto 18" />
+          </div>
         </div>
         <div class="card">
           <p>Me encantaría volver a hablar contigo cuando te sientas lista, en serio te extraño mucho Mimi.</p>
@@ -471,8 +640,10 @@
 
       <!-- Slide 11: Foto 22 (Azul) -->
       <div class="slide">
-        <div class="photo-box">
-          <img data-num="22" alt="Foto 22" />
+        <div class="polaroid-frame">
+          <div class="photo-box">
+            <img data-num="22" alt="Foto 22" />
+          </div>
         </div>
         <div class="card">
           <p>Por cierto, me ha encantado cada historia que has subido mi vida, eres una preciosa y qué privilegio que alguien tan linda como tú sea mi novia.</p>
@@ -481,8 +652,10 @@
 
       <!-- Slide 12: Foto 23 (Rosita) -->
       <div class="slide">
-        <div class="photo-box">
-          <img data-num="23" alt="Foto 23" />
+        <div class="polaroid-frame">
+          <div class="photo-box">
+            <img data-num="23" alt="Foto 23" />
+          </div>
         </div>
         <div class="card">
           <p>Espero que estés teniendo un viaje increíble mi amor, quiero saber todo de lo que estés visitando c: te amo.</p>
@@ -504,7 +677,7 @@
     <div class="bottom-nav">
       <div class="dots" id="dotsContainer"></div>
       <button class="next-btn hidden" id="nextBtn" aria-label="Siguiente">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="6 9 12 15 18 9"></polyline>
         </svg>
       </button>
@@ -524,6 +697,7 @@
   </div>
 
   <script>
+    const phoneFrame = document.getElementById('phoneFrame');
     const slides = document.querySelectorAll('.slide');
     const dotsContainer = document.getElementById('dotsContainer');
     const nextBtn = document.getElementById('nextBtn');
@@ -531,11 +705,50 @@
     const bgMusic = document.getElementById('bgMusic');
     const flowersLayer = document.getElementById('flowersLayer');
     const curtainLayer = document.getElementById('curtainLayer');
+    const sparklesLayer = document.getElementById('sparklesLayer');
+    const heartsLayer = document.getElementById('heartsLayer');
     const miniVinylWrapper = document.getElementById('miniVinylWrapper');
     const miniVinyl = document.getElementById('miniVinyl');
 
     let currentSlide = 0;
     let isTransitioning = false;
+
+    // 3. Generar destellos flotantes suaves en el fondo
+    function initSparkles() {
+      const symbols = ['✦', '✧', '✨', '•'];
+      for (let i = 0; i < 16; i++) {
+        const sp = document.createElement('div');
+        sp.className = 'sparkle';
+        sp.textContent = symbols[i % symbols.length];
+        sp.style.left = Math.random() * 96 + '%';
+        sp.style.fontSize = (10 + Math.random() * 10) + 'px';
+        sp.style.setProperty('--sp-dur', (6 + Math.random() * 6) + 's');
+        sp.style.setProperty('--sp-delay', (Math.random() * 7) + 's');
+        sparklesLayer.appendChild(sp);
+      }
+    }
+    initSparkles();
+
+    // 5. Lluvia de corazones para la diapositiva final (Slide 13)
+    function triggerFinalHearts() {
+      heartsLayer.innerHTML = '';
+      const heartColors = ['#ffffff', '#f6e05e', '#FADADD', '#63b3ed'];
+      for (let i = 0; i < 36; i++) {
+        const h = document.createElement('div');
+        h.className = 'falling-heart';
+        h.textContent = '❤';
+        h.style.left = (Math.random() * 94) + '%';
+        h.style.fontSize = (14 + Math.random() * 14) + 'px';
+        h.style.color = heartColors[i % heartColors.length];
+        h.style.setProperty('--h-dur', (2.6 + Math.random() * 1.8) + 's');
+        h.style.setProperty('--h-delay', (Math.random() * 1.2) + 's');
+        h.style.setProperty('--h-sway', (12 + Math.random() * 20) + 'px');
+        heartsLayer.appendChild(h);
+      }
+      setTimeout(() => {
+        heartsLayer.innerHTML = '';
+      }, 5000);
+    }
 
     // Respaldo automático de extensiones para las fotos (.JPEG, .jpeg, .jpg, .JPG)
     document.querySelectorAll('img[data-num]').forEach((img) => {
@@ -577,39 +790,39 @@
     // Posiciones de las 5 flores giratorias de fondo
     const flowerLayouts = [
       [
-        { top: '5%', left: '6%', size: 54 },
-        { top: '10%', left: '78%', size: 46 },
-        { top: '48%', left: '84%', size: 38 },
-        { top: '76%', left: '8%', size: 48 },
-        { top: '80%', left: '76%', size: 56 }
+        { top: '7%', left: '6%', size: 50 },
+        { top: '12%', left: '78%', size: 44 },
+        { top: '48%', left: '84%', size: 36 },
+        { top: '76%', left: '8%', size: 46 },
+        { top: '80%', left: '76%', size: 52 }
       ],
       [
-        { top: '4%', left: '72%', size: 52 },
-        { top: '26%', left: '5%', size: 42 },
-        { top: '52%', left: '82%', size: 44 },
-        { top: '70%', left: '78%', size: 50 },
-        { top: '83%', left: '12%', size: 46 }
+        { top: '6%', left: '72%', size: 48 },
+        { top: '26%', left: '5%', size: 40 },
+        { top: '52%', left: '82%', size: 42 },
+        { top: '70%', left: '78%', size: 48 },
+        { top: '83%', left: '12%', size: 44 }
       ],
       [
-        { top: '8%', left: '12%', size: 48 },
-        { top: '16%', left: '80%', size: 54 },
-        { top: '46%', left: '4%', size: 40 },
-        { top: '74%', left: '10%', size: 52 },
-        { top: '78%', left: '74%', size: 44 }
+        { top: '9%', left: '12%', size: 46 },
+        { top: '16%', left: '80%', size: 50 },
+        { top: '46%', left: '4%', size: 38 },
+        { top: '74%', left: '10%', size: 48 },
+        { top: '78%', left: '74%', size: 42 }
       ],
       [
-        { top: '5%', left: '44%', size: 48 },
-        { top: '30%', left: '82%', size: 44 },
-        { top: '54%', left: '6%', size: 40 },
-        { top: '68%', left: '8%', size: 50 },
-        { top: '82%', left: '75%', size: 54 }
+        { top: '7%', left: '44%', size: 46 },
+        { top: '30%', left: '82%', size: 42 },
+        { top: '54%', left: '6%', size: 38 },
+        { top: '68%', left: '8%', size: 48 },
+        { top: '82%', left: '75%', size: 50 }
       ],
       [
-        { top: '7%', left: '14%', size: 50 },
-        { top: '14%', left: '76%', size: 44 },
-        { top: '50%', left: '85%', size: 38 },
-        { top: '74%', left: '10%', size: 52 },
-        { top: '82%', left: '72%', size: 48 }
+        { top: '8%', left: '14%', size: 48 },
+        { top: '15%', left: '76%', size: 42 },
+        { top: '50%', left: '85%', size: 36 },
+        { top: '74%', left: '10%', size: 50 },
+        { top: '82%', left: '72%', size: 46 }
       ]
     ];
 
@@ -698,8 +911,10 @@
         miniVinylWrapper.classList.remove('hidden');
       }
 
+      // Lluvia de corazones y giro de flecha al llegar al final
       if (currentSlide === slides.length - 1) {
         nextBtn.style.transform = 'rotate(180deg)';
+        triggerFinalHearts();
       } else {
         nextBtn.style.transform = 'rotate(0deg)';
       }
@@ -739,6 +954,44 @@
       const next = currentSlide < slides.length - 1 ? currentSlide + 1 : 0;
       goToSlideWithCurtain(next);
     });
+
+    // 6. Gesto táctil de deslizar (Swipe) en el celular
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    phoneFrame.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    phoneFrame.addEventListener('touchend', (e) => {
+      // No activar swipe en la portada para asegurar que toque "Empezar" y arranque el audio
+      if (currentSlide === 0 || isTransitioning) return;
+
+      const touchEndX = e.changedTouches[0].screenX;
+      const touchEndY = e.changedTouches[0].screenY;
+      const diffX = touchStartX - touchEndX;
+      const diffY = touchStartY - touchEndY;
+
+      // Detectar deslizamiento claro (más de 45px)
+      if (Math.abs(diffX) > 45 || Math.abs(diffY) > 45) {
+        if (Math.abs(diffY) > Math.abs(diffX)) {
+          // Deslizamiento vertical
+          if (diffY > 0 && currentSlide < slides.length - 1) {
+            goToSlideWithCurtain(currentSlide + 1);
+          } else if (diffY < 0 && currentSlide > 1) {
+            goToSlideWithCurtain(currentSlide - 1);
+          }
+        } else {
+          // Deslizamiento horizontal
+          if (diffX > 0 && currentSlide < slides.length - 1) {
+            goToSlideWithCurtain(currentSlide + 1);
+          } else if (diffX < 0 && currentSlide > 1) {
+            goToSlideWithCurtain(currentSlide - 1);
+          }
+        }
+      }
+    }, { passive: true });
 
     // Configuración inicial
     moveBackgroundFlowers(0);
