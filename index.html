@@ -43,7 +43,7 @@
       touch-action: pan-y;
     }
 
-    /* 7. Encabezado sutil tipo libro "509 • Para Mimi" */
+    /* Encabezado sutil tipo libro "509 • Para Mimi" */
     .top-header {
       position: relative;
       z-index: 5;
@@ -73,7 +73,7 @@
       border: 1px solid rgba(255, 255, 255, 0.9);
     }
 
-    /* 3. Capa de destellos flotantes suaves */
+    /* Capa de destellos flotantes suaves */
     .sparkles-layer {
       position: absolute;
       inset: 0;
@@ -159,7 +159,7 @@
       }
     }
 
-    /* 5. Capa de lluvia de corazones en la última diapositiva */
+    /* Capa de lluvia de corazones en la última diapositiva */
     .hearts-layer {
       position: absolute;
       inset: 0;
@@ -218,7 +218,7 @@
       pointer-events: auto;
     }
 
-    /* 2. Fotos estilo Polaroid con inclinación sutil alternada */
+    /* Fotos estilo Polaroid con inclinación sutil alternada */
     .polaroid-frame {
       width: 100%;
       max-width: 235px;
@@ -231,13 +231,11 @@
       transition: opacity 0.55s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Inclinación izquierda para diapositivas pares */
     .slide:nth-child(even).active .polaroid-frame {
       opacity: 1;
       transform: translateY(0) scale(1) rotate(-2.2deg);
     }
 
-    /* Inclinación derecha para diapositivas impares */
     .slide:nth-child(odd).active .polaroid-frame {
       opacity: 1;
       transform: translateY(0) scale(1) rotate(2.2deg);
@@ -261,7 +259,7 @@
       object-position: top;
     }
 
-    /* 4. Tarjeta blanca translúcida con entrada en cascada */
+    /* Tarjeta blanca translúcida con entrada en cascada */
     .card {
       background: rgba(255, 255, 255, 0.78);
       backdrop-filter: blur(12px);
@@ -281,7 +279,7 @@
       transform: translateY(0);
     }
 
-    /* 1. Tipografía editorial romántica */
+    /* Tipografía editorial romántica */
     h1 {
       font-family: 'Playfair Display', Georgia, serif;
       font-size: 1.75rem;
@@ -296,17 +294,6 @@
       line-height: 1.55;
       font-weight: 600;
       color: #3b4856;
-    }
-
-    .pd-text {
-      margin-top: 12px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: #4a5568;
-      background: rgba(255, 255, 255, 0.65);
-      padding: 6px 12px;
-      border-radius: 12px;
-      display: inline-block;
     }
 
     /* Botón principal de portada */
@@ -499,14 +486,14 @@
   <audio id="bgMusic" src="monet.mp3" loop></audio>
 
   <div class="phone-frame" id="phoneFrame">
-    <!-- 7. Encabezado superior sutil -->
+    <!-- Encabezado superior sutil -->
     <div class="top-header">
       <span class="header-line"></span>
       <span class="header-badge">Página 509 • Mimi</span>
       <span class="header-line"></span>
     </div>
 
-    <!-- 3. Capa de destellos flotantes suaves -->
+    <!-- Capa de destellos flotantes suaves -->
     <div class="sparkles-layer" id="sparklesLayer"></div>
 
     <!-- Capa de flores giratorias de fondo -->
@@ -515,7 +502,7 @@
     <!-- Capa donde cae la cortina de flores al cambiar -->
     <div class="curtain-layer" id="curtainLayer"></div>
 
-    <!-- 5. Capa de lluvia de corazones en el cierre -->
+    <!-- Capa de lluvia de corazones en el cierre -->
     <div class="hearts-layer" id="heartsLayer"></div>
 
     <!-- Diapositivas -->
@@ -667,7 +654,6 @@
         <div class="card">
           <h1>Te amo 509 millones ❤️</h1>
           <p>Te amo con todo mi corazón mi lunita bella.</p>
-          <p class="pd-text">Pd: Si llegaste hasta acá mándame este emoji 🏁 je</p>
         </div>
       </div>
 
@@ -713,7 +699,7 @@
     let currentSlide = 0;
     let isTransitioning = false;
 
-    // 3. Generar destellos flotantes suaves en el fondo
+    // Generar destellos flotantes suaves en el fondo
     function initSparkles() {
       const symbols = ['✦', '✧', '✨', '•'];
       for (let i = 0; i < 16; i++) {
@@ -729,7 +715,7 @@
     }
     initSparkles();
 
-    // 5. Lluvia de corazones para la diapositiva final (Slide 13)
+    // Lluvia de corazones para la diapositiva final (Slide 13)
     function triggerFinalHearts() {
       heartsLayer.innerHTML = '';
       const heartColors = ['#ffffff', '#f6e05e', '#FADADD', '#63b3ed'];
@@ -955,7 +941,7 @@
       goToSlideWithCurtain(next);
     });
 
-    // 6. Gesto táctil de deslizar (Swipe) en el celular
+    // Gesto táctil de deslizar (Swipe) en el celular
     let touchStartX = 0;
     let touchStartY = 0;
 
@@ -965,7 +951,6 @@
     }, { passive: true });
 
     phoneFrame.addEventListener('touchend', (e) => {
-      // No activar swipe en la portada para asegurar que toque "Empezar" y arranque el audio
       if (currentSlide === 0 || isTransitioning) return;
 
       const touchEndX = e.changedTouches[0].screenX;
@@ -973,17 +958,14 @@
       const diffX = touchStartX - touchEndX;
       const diffY = touchStartY - touchEndY;
 
-      // Detectar deslizamiento claro (más de 45px)
       if (Math.abs(diffX) > 45 || Math.abs(diffY) > 45) {
         if (Math.abs(diffY) > Math.abs(diffX)) {
-          // Deslizamiento vertical
           if (diffY > 0 && currentSlide < slides.length - 1) {
             goToSlideWithCurtain(currentSlide + 1);
           } else if (diffY < 0 && currentSlide > 1) {
             goToSlideWithCurtain(currentSlide - 1);
           }
         } else {
-          // Deslizamiento horizontal
           if (diffX > 0 && currentSlide < slides.length - 1) {
             goToSlideWithCurtain(currentSlide + 1);
           } else if (diffX < 0 && currentSlide > 1) {
